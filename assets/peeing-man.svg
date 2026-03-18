@@ -1,0 +1,40 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes stream-flow {
+      0% { stroke-dashoffset: 20; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes bulb-flicker {
+      0%, 100% { opacity: 0.15; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes man-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-1.5px); }
+    }
+  </style>
+  <g style="animation: man-bob 1.2s ease-in-out infinite">
+    <circle cx="30" cy="24" r="7" stroke="#1b4332" stroke-width="2.5" fill="none"/>
+    <line x1="30" y1="31" x2="30" y2="58" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round"/>
+    <polyline points="30,40 22,48" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <polyline points="30,40 42,50" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <polyline points="30,58 22,76" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <polyline points="30,58 38,76" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <path d="M42,50 Q58,52 68,68 Q74,78 76,82"
+        stroke="#52b788" stroke-width="2" stroke-linecap="round" fill="none"
+        stroke-dasharray="4 3"
+        style="animation: stream-flow 0.4s linear infinite"/>
+  <circle cx="74" cy="86" r="1.2" fill="#52b788" opacity="0.6" style="animation: bulb-flicker 0.8s ease-in-out infinite"/>
+  <circle cx="79" cy="84" r="1" fill="#52b788" opacity="0.5" style="animation: bulb-flicker 0.6s ease-in-out infinite 0.2s"/>
+  <circle cx="72" cy="88" r="0.8" fill="#52b788" opacity="0.4" style="animation: bulb-flicker 0.7s ease-in-out infinite 0.4s"/>
+  <g>
+    <ellipse cx="80" cy="88" rx="14" ry="12" fill="#d8f3dc" opacity="0.3"
+             style="animation: bulb-flicker 1.5s ease-in-out infinite"/>
+    <path d="M72,88 Q72,74 80,74 Q88,74 88,88" stroke="#1b4332" stroke-width="2" fill="none"/>
+    <path d="M77,84 L80,78 L83,84" stroke="#40916c" stroke-width="1.2" fill="none"
+          style="animation: bulb-flicker 0.8s ease-in-out infinite"/>
+    <rect x="74" y="88" width="12" height="6" rx="0" stroke="#1b4332" stroke-width="2" fill="none"/>
+    <line x1="74" y1="91" x2="86" y2="91" stroke="#1b4332" stroke-width="1"/>
+  </g>
+</svg>

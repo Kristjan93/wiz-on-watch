@@ -1,0 +1,581 @@
+:root {
+  --bg: #f0ece4;
+  --surface: #ffffff;
+  --surface-hover: #f2f0eb;
+  --surface-active: #e6e3db;
+  --text: #1a1a1a;
+  --text-secondary: #6b6b60;
+  --border: #c8c3b8;
+
+  /* Plant greens */
+  --leaf: #2d6a4f;
+  --leaf-deep: #1b4332;
+  --leaf-light: #40916c;
+  --leaf-bright: #52b788;
+  --leaf-pale: #d8f3dc;
+  --leaf-dim: rgba(45, 106, 79, 0.1);
+
+  --off-color: #b0ab9f;
+  --danger: #b33a2b;
+  --danger-bg: #fce8e5;
+
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 16px;
+}
+
+#app {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ——— Header ——— */
+
+.header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--leaf-deep);
+  text-transform: uppercase;
+}
+
+.header p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ——— Back button ——— */
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-bottom: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.1s;
+}
+
+.back-btn:hover {
+  color: var(--leaf);
+}
+
+.back-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ——— Panel (outlined box for all views) ——— */
+
+.panel {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.panel-flush {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ——— Room items ——— */
+
+.room-item {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: background 0.08s;
+  border-bottom: 2px solid var(--border);
+}
+
+.room-item:last-child {
+  border-bottom: none;
+}
+
+.room-item:hover {
+  background: var(--surface-hover);
+}
+
+.room-item:active {
+  background: var(--surface-active);
+}
+
+.room-name {
+  font-size: 16px;
+  font-weight: 700;
+  flex: 1;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.room-count {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-right: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.room-arrow {
+  color: var(--off-color);
+  font-size: 20px;
+  font-weight: 800;
+  margin-left: 8px;
+}
+
+/* ——— Toggle ——— */
+
+.toggle {
+  width: 46px;
+  height: 26px;
+  background: var(--off-color);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+  margin-left: 12px;
+  border: 2px solid var(--off-color);
+}
+
+.toggle.on {
+  background: var(--leaf);
+  border-color: var(--leaf);
+}
+
+.toggle::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.15s;
+}
+
+.toggle.on::after {
+  transform: translateX(20px);
+}
+
+/* ——— Option buttons ——— */
+
+.options-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: inherit;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.08s, opacity 0.08s;
+}
+
+.option-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.option-btn.primary {
+  background: var(--leaf);
+}
+
+.option-btn.primary:hover {
+  background: var(--leaf-deep);
+}
+
+.option-btn.secondary {
+  background: var(--leaf-light);
+}
+
+.option-btn.secondary:hover {
+  background: var(--leaf);
+}
+
+/* ——— Light items ——— */
+
+.light-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: background 0.08s;
+  border-bottom: 2px solid var(--border);
+}
+
+.light-item:last-child {
+  border-bottom: none;
+}
+
+.light-item:hover {
+  background: var(--surface-hover);
+}
+
+.light-dot {
+  width: 10px;
+  height: 10px;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.light-dot.on {
+  background: var(--leaf-bright);
+  box-shadow: 0 0 8px rgba(82, 183, 136, 0.6);
+}
+
+.light-dot.off {
+  background: var(--off-color);
+}
+
+.light-name {
+  font-size: 15px;
+  font-weight: 700;
+  flex: 1;
+  letter-spacing: -0.2px;
+  color: var(--text);
+}
+
+.light-arrow {
+  color: var(--off-color);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ——— Tab bar ——— */
+
+.tab-bar {
+  display: flex;
+  border: 2px solid var(--border);
+  margin-bottom: 16px;
+  background: var(--surface);
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.1s;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-right: 2px solid var(--border);
+}
+
+.tab:last-child {
+  border-right: none;
+}
+
+.tab.active {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.tab:not(.active):hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* ——— Scenes ——— */
+
+.scenes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scene-item {
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.08s;
+  background: var(--surface-hover);
+  color: var(--text);
+  border: 2px solid var(--border);
+  letter-spacing: -0.2px;
+  text-align: center;
+}
+
+.scene-item:hover {
+  background: var(--leaf-dim);
+  border-color: var(--leaf-light);
+  color: var(--text);
+}
+
+.scene-item.active {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ——— Color tab ——— */
+
+.color-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-label {
+  width: 24px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.color-label.r { color: var(--danger); }
+.color-label.g { color: var(--leaf); }
+.color-label.b { color: #1a5fa8; }
+
+.color-input {
+  flex: 1;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 12px;
+  color: var(--text);
+  font-size: 16px;
+  text-align: center;
+  font-weight: 800;
+  font-family: inherit;
+  transition: border-color 0.1s;
+}
+
+.color-input:focus {
+  outline: none;
+  border-color: var(--leaf);
+}
+
+.color-preview {
+  width: 100%;
+  height: 60px;
+  margin-top: 4px;
+  border: 2px solid var(--border);
+  transition: background-color 0.1s;
+}
+
+.color-apply-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--leaf);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  transition: background 0.1s, transform 0.08s;
+}
+
+.color-apply-btn:hover {
+  background: var(--leaf-deep);
+}
+
+.color-apply-btn:active {
+  transform: scale(0.98);
+}
+
+/* ——— Loading overlay ——— */
+
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.loading-overlay svg {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.loading-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--leaf-deep);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.loading-detail {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+/* ——— Sonner overrides ——— */
+
+[data-sonner-toaster] {
+  font-family: 'Syne', sans-serif !important;
+}
+
+.error-msg {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ——— View title ——— */
+
+.view-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+  color: var(--leaf-deep);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ——— Skeleton ——— */
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-hover) 25%, #ede9e1 50%, var(--surface-hover) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-row {
+  height: 58px;
+  border-bottom: 2px solid var(--border);
+}
+
+.skeleton-row:last-child {
+  border-bottom: none;
+}
+
+/* Stream animation for peeing man */
+@keyframes stream-flow {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes bulb-flicker {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes man-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+/* ——— Animations ——— */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.panel-flush .room-item,
+.panel-flush .light-item {
+  animation: fadeIn 0.15s ease-out both;
+}
+
+.panel-flush .room-item:nth-child(1),
+.panel-flush .light-item:nth-child(1) { animation-delay: 0.02s; }
+.panel-flush .room-item:nth-child(2),
+.panel-flush .light-item:nth-child(2) { animation-delay: 0.04s; }
+.panel-flush .room-item:nth-child(3),
+.panel-flush .light-item:nth-child(3) { animation-delay: 0.06s; }
+.panel-flush .room-item:nth-child(4),
+.panel-flush .light-item:nth-child(4) { animation-delay: 0.08s; }
+.panel-flush .room-item:nth-child(5),
+.panel-flush .light-item:nth-child(5) { animation-delay: 0.10s; }
+.panel-flush .room-item:nth-child(6),
+.panel-flush .light-item:nth-child(6) { animation-delay: 0.12s; }
+
+.scenes-list .scene-item {
+  animation: fadeIn 0.15s ease-out both;
+}
+
+.scenes-list .scene-item:nth-child(1) { animation-delay: 0.02s; }
+.scenes-list .scene-item:nth-child(2) { animation-delay: 0.04s; }
+.scenes-list .scene-item:nth-child(3) { animation-delay: 0.06s; }
+.scenes-list .scene-item:nth-child(4) { animation-delay: 0.08s; }
+.scenes-list .scene-item:nth-child(5) { animation-delay: 0.10s; }
+.scenes-list .scene-item:nth-child(6) { animation-delay: 0.12s; }
+.scenes-list .scene-item:nth-child(7) { animation-delay: 0.14s; }
+.scenes-list .scene-item:nth-child(8) { animation-delay: 0.16s; }
+.scenes-list .scene-item:nth-child(9) { animation-delay: 0.18s; }
+.scenes-list .scene-item:nth-child(10) { animation-delay: 0.20s; }

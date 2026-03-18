@@ -133,6 +133,7 @@ dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
     { name = "pywizlight" },
+    { name = "scalar-fastapi" },
     { name = "uvicorn" },
 ]
 
@@ -141,6 +142,7 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.135.1" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pywizlight", specifier = ">=0.6.3" },
+    { name = "scalar-fastapi", specifier = ">=1.8.1" },
     { name = "uvicorn", specifier = ">=0.42.0" },
 ]
 
@@ -240,6 +242,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/1f/a3/d88b06f30d843bc2a1f74e5c74ba64bd4627db7137071f73935745df414b/pywizlight-0.6.3.tar.gz", hash = "sha256:75da1bbae321cd58656933e8c7fa035d0cb01926ea6ff393e5d5e832a48f9d86", size = 43821, upload-time = "2025-06-10T18:56:23.214Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ae/31/388c242e79a60d5f8952566ed7aa491831d785e817df1591fd41398acc68/pywizlight-0.6.3-py3-none-any.whl", hash = "sha256:2ca7afe11ae1ffe6c82332e79b77b0a40473a577a2dc54277e6e0ab1e6174d07", size = 59003, upload-time = "2025-06-10T18:56:21.793Z" },
+]
+
+[[package]]
+name = "scalar-fastapi"
+version = "1.8.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/95/bbbf63b38eafc93862827bda0fba415a486882642d9293f6b918145fd4f9/scalar_fastapi-1.8.1.tar.gz", hash = "sha256:eadb625d386fa94a79e5463af0aa6bcf5e02bc4d665454ed0795960987152531", size = 8258, upload-time = "2026-03-18T09:36:57.005Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/29/584cc791765b92a35362733875ff881df3b3d181670285eaf571a17170d7/scalar_fastapi-1.8.1-py3-none-any.whl", hash = "sha256:0ff296877d65082039eba8682fef6eafbe1cd77c5b55a3b3c0b96681eb15ca62", size = 7636, upload-time = "2026-03-18T09:36:56.224Z" },
 ]
 
 [[package]]
